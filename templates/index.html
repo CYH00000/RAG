@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG 智能问答系统</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>RAG 智能问答系统</h1>
+            <p class="subtitle">上传文档，基于文档内容进行智能问答</p>
+        </header>
+
+        <!-- Section 1: API Configuration -->
+        <section class="card" id="config-section">
+            <div class="card-header" id="config-header">
+                <h2>API 配置</h2>
+                <span class="status-badge" id="config-status">未配置</span>
+                <button class="btn-icon" id="config-toggle" title="展开/收起">&#9660;</button>
+            </div>
+            <div class="card-body" id="config-body">
+                <div class="form-group">
+                    <label for="deepseek-key">DeepSeek API Key</label>
+                    <input type="password" id="deepseek-key" placeholder="sk-..." autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="embedding-provider">向量模型提供商</label>
+                    <select id="embedding-provider">
+                        <option value="qwen">通义千问 (DashScope)</option>
+                        <option value="volcengine">火山引擎 (Ark)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="embedding-model">向量模型名称 <span class="label-hint">（可选，留空使用默认）</span></label>
+                    <input type="text" id="embedding-model" placeholder="默认：text-embedding-v3 / doubao-embedding-text-large">
+                </div>
+                <div class="form-group">
+                    <label for="embedding-key">向量模型 API Key</label>
+                    <input type="password" id="embedding-key" placeholder="输入对应提供商的API Key" autocomplete="off">
+                </div>
+                <div class="form-error" id="config-error"></div>
+                <button class="btn btn-primary" id="config-save">保存配置</button>
+            </div>
+        </section>
+
+        <!-- Section 2: Documents -->
+        <section class="card" id="docs-section">
+            <div class="card-header">
+                <h2>文档管理</h2>
+                <span class="status-badge" id="docs-count">0 个文档</span>
+            </div>
+            <div class="card-body">
+                <div class="upload-area" id="upload-area">
+                    <div class="upload-zone" id="upload-zone">
+                        <span class="upload-icon">&#128196;</span>
+                        <p>拖拽文件到此处，或点击选择文件</p>
+                        <p class="upload-hint">支持 .txt, .pdf, .docx 格式，最大 16MB</p>
+                    </div>
+                    <input type="file" id="file-input" accept=".txt,.pdf,.docx" hidden>
+                    <div class="upload-progress hidden" id="upload-progress">
+                        <div class="spinner"></div>
+                        <span>正在处理文档...</span>
+                    </div>
+                </div>
+                <div class="doc-list" id="doc-list"></div>
+            </div>
+        </section>
+
+        <!-- Section 3: Chat -->
+        <section class="card" id="chat-section">
+            <div class="card-header">
+                <h2>智能问答</h2>
+            </div>
+            <div class="card-body">
+                <div class="chat-messages" id="chat-messages">
+                    <div class="chat-empty" id="chat-empty">
+                        上传文档后，在此输入问题进行智能问答
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <textarea id="chat-input" placeholder="输入你的问题..." rows="2"></textarea>
+                    <button class="btn btn-primary" id="chat-send">发送</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
